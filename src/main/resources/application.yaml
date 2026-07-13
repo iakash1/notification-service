@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: notification-service
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+app:
+  rabbitmq:
+
+    exchange:
+      direct: notification.direct.
+      topic: notification.topic.exchange
+
+    queue:
+      email: email.queue
+      sms: sms.queue
+      push: push.queue
+      topic-email: topic.email.queue
+      topic-sms: topic.sms.queue
+      topic-audit: topic.audit.queue
+
+    routing-key:
+      email: email
+      sms: sms
+      push: push
+      topic-email: notification.email
+      topic-sms: notification.sms
+      topic-audit: notification.#
